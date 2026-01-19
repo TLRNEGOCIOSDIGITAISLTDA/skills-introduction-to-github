@@ -134,8 +134,16 @@ class FlightMonitor:
         routes = self.config.get_routes()
         start_date, end_date = self.config.get_date_range()
 
-        logger.info(f"Buscando voos para {len(routes)} rotas")
+        # Verificar se é ida e volta
+        dates_config = self.config.get('dates', {})
+        is_round_trip = dates_config.get('round_trip', False)
+        trip_duration = dates_config.get('trip_duration_days', 7)
+
+        trip_type = "ida e volta" if is_round_trip else "só ida"
+        logger.info(f"Buscando voos para {len(routes)} rotas ({trip_type})")
         logger.info(f"Período: {start_date} até {end_date}")
+        if is_round_trip:
+            logger.info(f"Duração da viagem: {trip_duration} dias")
 
         # Para cada rota configurada
         for route in routes:
@@ -147,13 +155,19 @@ class FlightMonitor:
             dates_to_search = self._get_dates_to_search(start_date, end_date)
 
             for departure_date in dates_to_search:
+                # Calcular data de retorno se for ida e volta
+                return_date = None
+                if is_round_trip:
+                    return_date = departure_date + timedelta(days=trip_duration)
+
                 # Buscar em todos os scrapers
                 for scraper in self.scrapers:
                     try:
                         results = scraper.search_flights(
                             origin=origin,
                             destination=destination,
-                            departure_date=departure_date
+                            departure_date=departure_date,
+                            return_date=return_date
                         )
 
                         if results:

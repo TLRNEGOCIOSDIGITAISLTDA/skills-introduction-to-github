@@ -34,18 +34,10 @@ scrapers:
 
 # Rotas a monitorar
 routes:
-  - origin: "GRU"  # São Paulo - Guarulhos
-    destination: "RIO"  # Rio de Janeiro
-    origin_name: "São Paulo"
-    destination_name: "Rio de Janeiro"
-  - origin: "GRU"
-    destination: "SSA"  # Salvador
-    origin_name: "São Paulo"
-    destination_name: "Salvador"
-  - origin: "GRU"
-    destination: "FOR"  # Fortaleza
-    origin_name: "São Paulo"
-    destination_name: "Fortaleza"
+  - origin: "CWB"  # Curitiba - Afonso Pena
+    destination: "GRU"  # São Paulo - Guarulhos
+    origin_name: "Curitiba"
+    destination_name: "São Paulo"
 
 # Datas a monitorar (formato: YYYY-MM-DD)
 # Deixe vazio para monitorar próximos 60 dias
@@ -53,6 +45,9 @@ dates:
   start_date: null  # null = hoje
   end_date: null    # null = hoje + 60 dias
   flexible_days: 3  # Buscar ±3 dias da data
+  # Configuração de ida e volta
+  round_trip: true  # true = ida e volta, false = só ida
+  trip_duration_days: 7  # Número de dias de estadia (para ida e volta)
 
 # Critérios de promoção
 promotion_criteria:
