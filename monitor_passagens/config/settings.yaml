@@ -1,0 +1,122 @@
+# Configurações do Monitor de Passagens Aéreas
+
+# Modo de operação: 'test' (mock) ou 'production'
+mode: test
+
+# Configurações de scraping
+scraping:
+  # Intervalo entre requisições (segundos)
+  delay_between_requests: 3
+  # Timeout para carregamento de páginas (segundos)
+  page_timeout: 30
+  # Usar headless mode no Selenium
+  headless: true
+  # User agent para requests
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+
+# Sites a serem monitorados
+scrapers:
+  google_flights:
+    enabled: true
+    url: "https://www.google.com/travel/flights"
+  kayak:
+    enabled: true
+    url: "https://www.kayak.com.br/flights"
+  latam:
+    enabled: true
+    url: "https://www.latamairlines.com/br/pt"
+  gol:
+    enabled: true
+    url: "https://www.voegol.com.br"
+  azul:
+    enabled: true
+    url: "https://www.voeazul.com.br"
+
+# Rotas a monitorar
+routes:
+  - origin: "GRU"  # São Paulo - Guarulhos
+    destination: "RIO"  # Rio de Janeiro
+    origin_name: "São Paulo"
+    destination_name: "Rio de Janeiro"
+  - origin: "GRU"
+    destination: "SSA"  # Salvador
+    origin_name: "São Paulo"
+    destination_name: "Salvador"
+  - origin: "GRU"
+    destination: "FOR"  # Fortaleza
+    origin_name: "São Paulo"
+    destination_name: "Fortaleza"
+
+# Datas a monitorar (formato: YYYY-MM-DD)
+# Deixe vazio para monitorar próximos 60 dias
+dates:
+  start_date: null  # null = hoje
+  end_date: null    # null = hoje + 60 dias
+  flexible_days: 3  # Buscar ±3 dias da data
+
+# Critérios de promoção
+promotion_criteria:
+  # Preço máximo absoluto (R$)
+  max_price: 400.00
+  # Percentual mínimo de queda de preço (%)
+  min_price_drop_percent: 15.0
+  # Considerar menor preço histórico
+  check_historical_low: true
+  # Dias de histórico para comparação
+  historical_days: 30
+
+# Configurações do banco de dados
+database:
+  path: "data/flights.db"
+  backup_enabled: true
+  backup_interval_days: 7
+
+# Configurações de notificações WhatsApp
+whatsapp:
+  enabled: true
+  # URL da Evolution API
+  api_url: "${EVOLUTION_API_URL}"
+  # API Key da Evolution API
+  api_key: "${EVOLUTION_API_KEY}"
+  # Nome da instância
+  instance_name: "${EVOLUTION_INSTANCE_NAME}"
+  # Números para enviar notificações (formato: 5511999999999)
+  phone_numbers:
+    - "${WHATSAPP_PHONE_NUMBER}"
+  # Evitar notificações duplicadas (horas)
+  duplicate_notification_interval: 24
+  # Enviar resumo diário
+  daily_summary: true
+  daily_summary_time: "20:00"
+
+# Configurações de agendamento
+scheduler:
+  # Executar a cada X minutos
+  interval_minutes: 60
+  # Horário de início (formato 24h: HH:MM)
+  start_time: "06:00"
+  # Horário de término (formato 24h: HH:MM)
+  end_time: "23:00"
+  # Executar nos finais de semana
+  run_on_weekends: true
+  # Timezone
+  timezone: "America/Sao_Paulo"
+
+# Configurações de logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/monitor.log"
+  max_file_size_mb: 10
+  backup_count: 5
+  console_output: true
+
+# Configurações de teste (modo mock)
+test_mode:
+  # Gerar dados aleatórios para teste
+  generate_mock_data: true
+  # Número de resultados mock por site
+  mock_results_per_site: 5
+  # Simular encontrar promoções
+  simulate_promotions: true
+  # Percentual de chance de promoção (%)
+  promotion_chance: 30

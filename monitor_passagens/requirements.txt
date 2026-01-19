@@ -1,0 +1,33 @@
+# Monitor de Passagens Aéreas - Dependências
+
+# Web Scraping
+selenium==4.16.0
+webdriver-manager==4.0.1
+
+# Agendamento
+APScheduler==3.10.4
+pytz==2024.1
+
+# HTTP Requests
+requests==2.31.0
+
+# Configuração
+PyYAML==6.0.1
+
+# Banco de Dados (SQLite é nativo do Python, mas pode usar extensões)
+# sqlite3 já vem com Python
+
+# Utilitários
+python-dotenv==1.0.0
+
+# Logging (já vem com Python, mas pode adicionar extensões)
+# logging já é nativo
+
+# Opcional: para produção
+# gunicorn==21.2.0  # Se precisar servir uma API
+# Flask==3.0.0      # Se quiser adicionar interface web
+
+# Desenvolvimento (opcional)
+# pytest==7.4.3
+# black==23.12.1
+# flake8==7.0.0

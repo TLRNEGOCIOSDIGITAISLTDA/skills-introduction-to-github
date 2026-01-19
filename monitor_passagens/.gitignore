@@ -1,0 +1,140 @@
+# Monitor de Passagens Aéreas - .gitignore
+
+# ========================================
+# Variáveis de Ambiente e Configuração
+# ========================================
+.env
+.env.local
+.env.production
+*.env
+
+# Não ignorar o .env.example
+!.env.example
+
+# ========================================
+# Banco de Dados
+# ========================================
+*.db
+*.sqlite
+*.sqlite3
+data/
+*.db-journal
+
+# ========================================
+# Logs
+# ========================================
+logs/
+*.log
+*.log.*
+
+# ========================================
+# Python
+# ========================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Selenium
+geckodriver.log
+chromedriver.log
+
+# ========================================
+# Backups
+# ========================================
+*.bak
+*.backup
+backup/
+backups/
+
+# ========================================
+# Temporários
+# ========================================
+tmp/
+temp/
+*.tmp
+
+# ========================================
+# Sistema Operacional
+# ========================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
